@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能天气查询 - MCP服务</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <header class="header">
+            <h1 class="title">
+                <span class="weather-icon">🌤️</span>
+                智能天气查询
+            </h1>
+            <p class="subtitle">基于MCP服务的实时天气信息</p>
+        </header>
+
+        <!-- 搜索区域 -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <input 
+                        type="text" 
+                        id="locationInput" 
+                        class="search-input" 
+                        placeholder="请输入城市名称，如：北京、上海、深圳..."
+                        value="北京"
+                        autocomplete="off"
+                    >
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+                <button id="searchBtn" class="search-btn">
+                    <span class="btn-text">查询天气</span>
+                    <span class="btn-icon">🔍</span>
+                </button>
+            </div>
+            
+            <!-- 服务选择器 -->
+            <div class="service-selector">
+                <label for="serviceSelect">天气服务：</label>
+                <select id="serviceSelect" class="service-select">
+                    <option value="hefeng">和风天气</option>
+                    <option value="caiyun">彩云天气</option>
+                    <option value="auto">自动选择</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- 加载状态 -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p class="loading-text">正在获取天气信息...</p>
+        </div>
+
+        <!-- 天气卡片 -->
+        <div id="weatherCard" class="weather-card">
+            <div class="weather-header">
+                <div class="location-info">
+                    <h2 class="location-name" id="locationName"></h2>
+                    <p class="location-time" id="locationTime"></p>
+                </div>
+                <div class="weather-icon-large" id="weatherIconLarge"></div>
+            </div>
+
+            <div class="weather-main">
+                <div class="temperature-section">
+                    <span class="temperature" id="temperature"></span>
+                    <span class="temperature-unit">°C</span>
+                </div>
+                <div class="weather-description" id="weatherDescription"></div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-icon">🌡️</div>
+                        <div class="detail-content">
+                            <div class="detail-label">体感温度</div>
+                            <div class="detail-value" id="feelsLike"></div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">💧</div>
+                        <div class="detail-content">
+                            <div class="detail-label">湿度</div>
+                            <div class="detail-value" id="humidity"></div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">💨</div>
+                        <div class="detail-content">
+                            <div class="detail-label">风速</div>
+                            <div class="detail-value" id="windSpeed"></div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">📊</div>
+                        <div class="detail-content">
+                            <div class="detail-label">气压</div>
+                            <div class="detail-value" id="pressure"></div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">👁️</div>
+                        <div class="detail-content">
+                            <div class="detail-label">能见度</div>
+                            <div class="detail-value" id="visibility"></div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">🧭</div>
+                        <div class="detail-content">
+                            <div class="detail-label">风向</div>
+                            <div class="detail-value" id="windDir"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 服务信息 -->
+            <div class="service-info">
+                <span class="service-label">数据来源：</span>
+                <span class="service-name" id="serviceName"></span>
+                <span class="update-time" id="updateTime"></span>
+            </div>
+        </div>
+
+        <!-- 错误信息 -->
+        <div id="errorCard" class="error-card">
+            <div class="error-icon">⚠️</div>
+            <div class="error-content">
+                <h3 class="error-title">获取天气信息失败</h3>
+                <p class="error-message" id="errorMessage"></p>
+                <button class="retry-btn" id="retryBtn">重试</button>
+            </div>
+        </div>
+
+        <!-- MCP服务信息 -->
+        <div class="mcp-info">
+            <h3 class="mcp-title">🔗 MCP服务信息</h3>
+            <p class="mcp-description">
+                本应用使用Model Context Protocol (MCP) 服务获取天气数据。
+                支持多种天气服务提供商，包括和风天气、彩云天气等。
+                更多MCP服务请访问：
+                <a href="https://mcp.aibase.cn/" target="_blank" class="mcp-link">https://mcp.aibase.cn/</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

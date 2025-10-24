@@ -1,0 +1,94 @@
+{
+  "name": "weather-mcp-app",
+  "version": "1.0.0",
+  "description": "基于MCP服务的智能天气查询应用",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "build": "echo 'No build process needed for static app'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linting configured'"
+  },
+  "keywords": [
+    "weather",
+    "mcp",
+    "model-context-protocol",
+    "weather-api",
+    "hefeng",
+    "caiyun",
+    "javascript",
+    "html",
+    "css"
+  ],
+  "author": "Weather MCP App",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/weather-mcp-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/weather-mcp-app/issues"
+  },
+  "homepage": "https://github.com/your-username/weather-mcp-app#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "dependencies": {},
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "config": {
+    "api_keys": {
+      "hefeng": "your-hefeng-api-key",
+      "caiyun": "your-caiyun-api-key",
+      "opencage": "your-opencage-api-key"
+    }
+  },
+  "mcp_services": {
+    "hefeng": {
+      "name": "和风天气",
+      "description": "提供中国地区的实时天气、小时预报和多日预报功能",
+      "website": "https://dev.qweather.com/",
+      "api_docs": "https://dev.qweather.com/docs/api/",
+      "signup_url": "https://dev.qweather.com/console/login"
+    },
+    "caiyun": {
+      "name": "彩云天气",
+      "description": "提供全球范围的实时天气、小时预报、周预报、历史天气和天气警报等功能",
+      "website": "https://caiyunapp.com/",
+      "api_docs": "https://docs.caiyunapp.com/",
+      "signup_url": "https://caiyunapp.com/api"
+    },
+    "opencage": {
+      "name": "OpenCage地理编码",
+      "description": "提供地理编码服务，将地址转换为经纬度坐标",
+      "website": "https://opencagedata.com/",
+      "api_docs": "https://opencagedata.com/api",
+      "signup_url": "https://opencagedata.com/api"
+    }
+  },
+  "features": [
+    "支持多种天气服务提供商",
+    "MCP协议集成",
+    "响应式设计",
+    "实时天气查询",
+    "缓存机制",
+    "错误处理和重试",
+    "现代化UI设计",
+    "移动端适配",
+    "深色模式支持"
+  ],
+  "browser_support": {
+    "chrome": ">=60",
+    "firefox": ">=60",
+    "safari": ">=12",
+    "edge": ">=79"
+  }
+}
